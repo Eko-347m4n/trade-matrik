@@ -1,0 +1,259 @@
+
+<style>
+:root {
+  --fluid-min-width: 320;
+  --fluid-max-width: 1200;
+  --fluid-screen: 100vw;
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-accent: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --color-long: #10b981;
+  --color-short: #f43f5e;
+  --color-warn: #f59e0b;
+  --color-info: #3b82f6;
+  --glass: rgba(15, 23, 42, 0.95);
+  --impact-high: #ff4757;
+  --impact-med: #ffa502;
+  --impact-low: #2e86de;
+  --space-sm: clamp(0.5rem, 1vw + 0.25rem, 0.75rem);
+  --space-md: clamp(1rem, 2vw + 0.5rem, 1.5rem);
+  --radius-md: clamp(0.75rem, 1vw + 0.5rem, 1rem);
+  --font-base: clamp(0.875rem, 0.5vw + 0.75rem, 1rem);
+}
+
+* { box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background-color: var(--bg-primary); color: var(--text-primary); margin: 0; padding-bottom: clamp(180px, 25vh, 240px); line-height: 1.6; font-size: var(--font-base); }
+
+/* TOP NAV */
+.step-header { position: sticky; top: 0; z-index: 100; background: var(--glass); backdrop-filter: blur(12px); border-bottom: 1px solid var(--bg-accent); padding: var(--space-md); }
+.step-label { font-size: clamp(0.65rem, 1vw, 0.75rem); font-weight: 800; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 1px; }
+.step-name { font-size: clamp(1.1rem, 2vw + 0.5rem, 1.5rem); font-weight: 800; margin-top: 4px; }
+.step-dots { display: flex; gap: 6px; margin-top: var(--space-md); }
+.dot { flex: 1; height: 4px; border-radius: 4px; background: var(--bg-accent); transition: 0.3s; }
+.dot.active { background: var(--color-info); box-shadow: 0 0 12px var(--color-info); }
+.dot.complete { background: var(--color-long); }
+
+/* MAIN CONTAINER */
+.mx-container { padding: var(--space-md); width: 100%; max-width: 800px; margin: 0 auto; }
+
+/* ITEM CARD */
+.item-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-md); border: 1px solid var(--bg-accent); animation: slideIn 0.4s ease; }
+.item-card.impact-3 { border-left: 6px solid var(--impact-high); }
+.item-card.impact-2 { border-left: 6px solid var(--impact-med); }
+.item-card.impact-1 { border-left: 6px solid var(--impact-low); }
+
+.impact-badge { font-size: clamp(0.6rem, 1vw, 0.7rem); font-weight: 900; padding: 3px 10px; border-radius: 6px; text-transform: uppercase; margin-bottom: var(--space-sm); display: inline-block; }
+.badge-high { background: rgba(255, 71, 87, 0.1); color: var(--impact-high); }
+.badge-med { background: rgba(255, 165, 2, 0.1); color: var(--impact-med); }
+.badge-low { background: rgba(46, 134, 222, 0.1); color: var(--impact-low); }
+
+.item-text { line-height: 1.3; color: var(--text-primary); margin-bottom: 6px; font-weight: 700; }
+.item-desc { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.4; display: block; }
+
+/* BINARY PILL SELECTOR */
+.pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pill-btn {
+  background: var(--bg-primary); border: 1.5px solid var(--bg-accent); color: var(--text-tertiary);
+  min-height: 52px; border-radius: 12px; font-size: 0.85rem; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
+.pill-btn.active { color: white; }
+.pill-btn.active[data-val="0"] { background: var(--bg-accent); border-color: var(--bg-accent); }
+.pill-btn.active[data-val="3"] { background: var(--color-long); border-color: var(--color-long); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2); }
+
+/* BOTTOM CONSOLE */
+.bottom-console { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: var(--glass); backdrop-filter: blur(24px); border-top: 1px solid var(--bg-accent); padding: var(--space-md); width: 100%; max-width: 800px; margin: 0 auto; }
+@media (min-width: 801px) { .bottom-console { bottom: 20px; border: 1px solid var(--bg-accent); border-radius: 20px; width: calc(100% - 40px); box-shadow: 0 10px 40px rgba(0,0,0,0.5); } }
+
+.verdict-panel { background: rgba(255,255,255,0.03); border-radius: 16px; padding: var(--space-md); margin-bottom: var(--space-md); border: 1px solid rgba(255,255,255,0.05); }
+.v-status { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px; }
+.v-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.v-pct { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 0.9; }
+.v-desc { font-size: clamp(0.7rem, 1vw + 0.2rem, 0.85rem); color: var(--text-secondary); flex: 1; }
+
+.nav-buttons { display: flex; gap: var(--space-sm); }
+.btn-nav { flex: 1; min-height: 56px; border-radius: 16px; font-size: 1rem; font-weight: 800; cursor: pointer; border: none; }
+.btn-prev { background: var(--bg-accent); color: var(--text-primary); }
+.btn-next { background: var(--color-info); color: white; }
+
+/* RISK CALC */
+.inline-calc { background: rgba(59, 130, 246, 0.05); padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-md); border: 1px dashed rgba(59, 130, 246, 0.3); }
+.calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.calc-input label { display: block; font-size: 8px; font-weight: 800; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 4px; }
+.calc-input input { width: 100%; background: var(--bg-primary); border: 1.5px solid var(--bg-accent); border-radius: 8px; color: white; padding: 10px; font-size: 1.1rem; font-weight: 700; }
+.calc-res { font-size: 0.9rem; font-weight: 800; color: var(--color-info); text-align: center; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<div class="step-header">
+  <div class="step-label" id="step-label">Fase 1 dari 5</div>
+  <div class="step-name" id="step-name">Analisis Konteks</div>
+  <div class="step-dots" id="step-dots"></div>
+</div>
+
+<div class="mx-container">
+  <div id="focus-area"></div>
+  <div style="text-align:center; margin: 50px 0">
+    <button style="background:none; border:none; color:var(--text-tertiary); text-decoration:underline; font-size:12px; cursor:pointer; font-weight:600" onclick="resetAll()">Reset Seluruh Analisis</button>
+  </div>
+</div>
+
+<div class="bottom-console">
+  <div class="verdict-panel" id="verdict-panel" style="display:none">
+    <div class="v-status" id="v-status">Menganalisis Hierarki...</div>
+    <div class="v-row">
+      <div class="v-desc" id="v-desc">Pilih opsi 'IYA' pada parameter yang terlihat di chart.</div>
+      <div class="v-pct" id="v-pct">0%</div>
+    </div>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn-nav btn-prev" id="btn-prev" onclick="changeStep(-1)">Kembali</button>
+    <button class="btn-nav btn-next" id="btn-next" onclick="changeStep(1)">Lanjut</button>
+  </div>
+</div>
+
+<script>
+const phases = [
+  { id:'p1', label:'Kesiapan & Sesi', items:[
+    {id:'c1', text:'Waktu Sesi (Prime Time)', desc:'Jam 19.00-22.00 WIB (London/NY overlap). Volatilitas dan likuiditas paling tinggi untuk pergerakan impulsif.', weight:1, badge:'Context'},
+    {id:'c2', text:'Jendela News Bersih', desc:'Tidak ada berita ekonomi berdampak besar (Merah) seperti CPI, FOMC, atau NFP dalam 30-60 menit ke depan.', weight:2, badge:'Support', blocker:true},
+    {id:'c3', text:'Fokus Psikologi', desc:'Kondisi mental netral. Tidak sedang memburu kerugian (revenge trade) atau merasa bosan.', weight:1, badge:'Context'}
+  ]},
+  { id:'p2', label:'Struktur Market', items:[
+    {id:'c4l', text:'BTC 4H Bullish', desc:'Harga membentuk pola Higher High (HH) dan Higher Low (HL) di timeframe 4 jam. Tren besar sedang naik.', weight:3, badge:'Critical', side:'long', blocker:true},
+    {id:'c4s', text:'BTC 4H Bearish', desc:'Harga membentuk pola Lower High (LH) dan Lower Low (LL) di timeframe 4 jam. Tren besar sedang turun.', weight:3, badge:'Critical', side:'short', blocker:true},
+    {id:'c5l', text:'DXY Melemah', desc:'Indeks Dolar AS sedang turun. Biasanya memberikan dorongan naik (bullish) bagi aset crypto.', weight:2, badge:'Support', side:'long'},
+    {id:'c5s', text:'DXY Menguat', desc:'Indeks Dolar AS sedang naik. Biasanya memberikan tekanan turun (bearish) bagi aset crypto.', weight:2, badge:'Support', side:'short'}
+  ]},
+  { id:'p3', label:'Kondisi Likuiditas', items:[
+    {id:'c7l', text:'OI Price Action (Long)', desc:'Open Interest naik bersamaan dengan kenaikan harga. Menandakan agresivitas pembukaan posisi LONG baru.', weight:2, badge:'Support', side:'long'},
+    {id:'c7s', text:'OI Price Action (Short)', desc:'Open Interest naik saat harga turun. Menandakan dominasi pembukaan posisi SHORT baru.', weight:2, badge:'Support', side:'short'},
+    {id:'c8', text:'Funding Sentiment', desc:'Funding rate tidak ekstrem. Menandakan posisi retail tidak terlalu condong pada satu sisi yang berisiko likuidasi masal.', weight:1, badge:'Context'},
+    {id:'c9', text:'Target Likuidasi', desc:'Terdapat cluster likuiditas (Stop Loss trader lain) yang searah dengan Target Profit Anda sebagai magnet harga.', weight:2, badge:'Support'}
+  ]},
+  { id:'p4', label:'Konfirmasi Teknikal', items:[
+    {id:'c11l', text:'Bullish CHoCH', desc:'Change of Character. Harga menembus Lower High (LH) terakhir di LTF, menandakan awal pembalikan arah naik.', weight:3, badge:'Critical', side:'long', blocker:true},
+    {id:'c11s', text:'Bearish CHoCH', desc:'Change of Character. Harga menembus Higher Low (HL) terakhir di LTF, menandakan awal pembalikan arah turun.', weight:3, badge:'Critical', side:'short', blocker:true},
+    {id:'c12l', text:'Bullish BOS', desc:'Break of Structure. Harga menembus Higher High (HH) terbaru, mengonfirmasi tren naik lokal terus berlanjut.', weight:3, badge:'Critical', side:'long', blocker:true},
+    {id:'c12s', text:'Bearish BOS', desc:'Break of Structure. Harga menembus Lower Low (LL) terbaru, mengonfirmasi tren turun lokal terus berlanjut.', weight:3, badge:'Critical', side:'short', blocker:true},
+    {id:'c13', text:'Order Block POI', desc:'Terdapat zona supply/demand (OB atau FVG) yang valid sebagai area pantulan untuk titik entry yang presisi.', weight:2, badge:'Support'}
+  ]},
+  { id:'p5', label:'Math & Risiko', calc:true, items:[
+    {id:'c15', text:'Penempatan SL', desc:'Stop Loss diletakkan secara logis di belakang struktur (di bawah Swing Low atau di atas Swing High), bukan berdasarkan nominal.', weight:2, badge:'Support', blocker:true},
+    {id:'c16', text:'Keamanan Margin', desc:'Jarak SL dalam persen harus lebih kecil dari jarak likuidasi (100 / Leverage) agar posisi aman dari margin call.', weight:3, badge:'Critical', blocker:true},
+    {id:'c17', text:'Risk Reward Ratio', desc:'Potensi keuntungan minimal 2x lipat dari risiko yang diambil (Contoh: Risiko $10 untung $20).', weight:2, badge:'Support'}
+  ]}
+];
+
+let state = {}; let calcState = { cap: 10, lev: 10, sl: 3 }; let currentStep = 0;
+
+function saveData() { localStorage.setItem('trade_matrix_v11', JSON.stringify({ state, calcState, currentStep })); }
+function loadData() {
+  const saved = localStorage.getItem('trade_matrix_v11');
+  if (saved) { const d = JSON.parse(saved); state = d.state; calcState = d.calcState; currentStep = d.currentStep || 0; }
+  else { phases.forEach(p => p.items.forEach(i => state[i.id] = 0)); }
+}
+
+function setConf(itemId, val) {
+  state[itemId] = parseInt(val); saveData(); renderFocus(); updateVerdict();
+}
+
+function changeStep(dir) {
+  const next = currentStep + dir;
+  if (next >= 0 && next < phases.length) { currentStep = next; saveData(); renderFocus(); window.scrollTo(0,0); }
+}
+
+function renderFocus() {
+  const ph = phases[currentStep];
+  const area = document.getElementById('focus-area');
+  document.getElementById('step-label').textContent = `Fase ${currentStep + 1} dari 5`;
+  document.getElementById('step-name').textContent = ph.label;
+  
+  const dots = document.getElementById('step-dots');
+  dots.innerHTML = phases.map((_, i) => `<div class="dot ${i===currentStep?'active':''} ${phases[i].items.some(it => state[it.id]>0)?'complete':''}"></div>`).join('');
+
+  document.getElementById('btn-prev').disabled = currentStep === 0;
+  document.getElementById('btn-next').textContent = currentStep === phases.length - 1 ? 'Hasil Akhir' : 'Lanjut';
+
+  area.innerHTML = `
+    <div style="animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1)">
+      ${ph.calc ? `<div class="inline-calc">
+          <div class="calc-grid">
+            <div class="calc-input"><label>Modal</label><input type="number" id="ci-cap" value="${calcState.cap}" oninput="calcInline()"></div>
+            <div class="calc-input"><label>Lev</label><input type="number" id="ci-lev" value="${calcState.lev}" oninput="calcInline()"></div>
+            <div class="calc-input"><label>SL %</label><input type="number" id="ci-sl" value="${calcState.sl}" oninput="calcInline()"></div>
+          </div>
+          <div id="ci-result" class="calc-res"></div>
+        </div>` : ''}
+      ${ph.items.map(item => {
+        const val = state[item.id] || 0;
+        const bCls = item.weight === 3 ? 'badge-high' : item.weight === 2 ? 'badge-med' : 'badge-low';
+        return `<div class="item-card impact-${item.weight}">
+          <div class="impact-badge ${bCls}">${item.badge}</div>
+          <div class="item-text">${item.text}</div>
+          <small class="item-desc">${item.desc}</small>
+          <div class="pill-grid">
+            <div class="pill-btn ${val===0?'active':''}" data-val="0" onclick="setConf('${item.id}', 0)">TIDAK</div>
+            <div class="pill-btn ${val===3?'active':''}" data-val="3" onclick="setConf('${item.id}', 3)">IYA</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  calcInline(); updateVerdict();
+}
+
+function calcInline() {
+  const cap = parseFloat(document.getElementById('ci-cap')?.value) || 0;
+  const lev = parseFloat(document.getElementById('ci-lev')?.value) || 1;
+  const sl = parseFloat(document.getElementById('ci-sl')?.value) || 0;
+  calcState = { cap, lev, sl }; saveData();
+  const res = document.getElementById('ci-result');
+  if (res) {
+    const liq = (100 / lev).toFixed(1); const safe = sl > 0 && sl < (100/lev);
+    res.innerHTML = `Liq: ${liq}% • Safety: ${safe?'PASS':'FAIL'}`;
+    res.style.color = safe ? 'var(--color-long)' : 'var(--color-short)';
+    if (sl > 0) state['c16'] = safe ? 3 : 0;
+  }
+}
+
+function updateVerdict() {
+  const allItems = phases.flatMap(p => p.items);
+  const totalScore = allItems.reduce((acc, i) => acc + (state[i.id] || 0), 0);
+  const panel = document.getElementById('verdict-panel');
+  if (totalScore === 0) { panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+
+  const longS = allItems.filter(i => i.side === 'long').reduce((acc, i) => acc + ((state[i.id]||0)*i.weight), 0);
+  const shortS = allItems.filter(i => i.side === 'short').reduce((acc, i) => acc + ((state[i.id]||0)*i.weight), 0);
+  
+  let bias = 'NETRAL';
+  if (longS > shortS + 3) bias = 'LONG'; else if (shortS > longS + 3) bias = 'SHORT'; else if (longS > 0 || shortS > 0) bias = 'KONFLIK';
+
+  const rel = allItems.filter(i => !i.side || i.side.toUpperCase() === bias);
+  const maxW = rel.reduce((acc, i) => acc + (3 * i.weight), 0);
+  const curW = rel.reduce((acc, i) => acc + ((state[i.id] || 0) * i.weight), 0);
+  const pct = maxW > 0 ? Math.round((curW / maxW) * 100) : 0;
+  const missingB = rel.filter(i => i.blocker && (state[i.id] || 0) < 3).length;
+
+  const status = document.getElementById('v-status');
+  status.textContent = bias === 'KONFLIK' ? '⚠️ KONFLIK BIAS' : bias === 'NETRAL' ? '🔍 ANALISIS...' : `🎯 BIAS ${bias} TERDETEKSI`;
+  status.style.color = bias === 'LONG' ? 'var(--color-long)' : bias === 'SHORT' ? 'var(--color-short)' : 'var(--color-warn)';
+  
+  const pctEl = document.getElementById('v-pct');
+  pctEl.textContent = pct + '%';
+  pctEl.style.color = pct > 80 ? 'var(--color-long)' : pct > 60 ? 'var(--color-warn)' : 'var(--color-short)';
+
+  const desc = document.getElementById('v-desc');
+  if (bias === 'KONFLIK') desc.textContent = 'Indikasi Long & Short berimbang. Market tidak memberikan arah yang jelas.';
+  else if (missingB > 0) desc.textContent = `BATAL. Ada ${missingB} syarat CRITICAL yang tidak terpenuhi untuk setup ${bias}.`;
+  else desc.textContent = `Setup ${bias} ${pct > 80 ? 'Sangat Valid' : 'Cukup Kuat'}. Probabilitas kesuksesan di ${pct}%.`;
+}
+
+function resetAll() { if (confirm('⚠️ Hapus data evaluasi?')) { localStorage.clear(); location.reload(); } }
+
+loadData(); renderFocus();
+</script>
